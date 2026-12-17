@@ -57,6 +57,7 @@ import org.onap.ccsdk.apps.ms.neng.persistence.repository.ServiceParameterReposi
 import org.onap.ccsdk.apps.ms.neng.service.extinf.impl.AaiServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabase;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.boot.test.autoconfigure.orm.jpa.TestEntityManager;
 import org.springframework.boot.test.mock.mockito.SpyBean;
@@ -70,6 +71,7 @@ import org.springframework.web.client.RestTemplate;
 
 @RunWith(SpringJUnit4ClassRunner.class)
 @DataJpaTest
+@AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
 @ActiveProfiles("test")
 public class SpringServiceIntTest {
     @Autowired
@@ -116,7 +118,6 @@ public class SpringServiceIntTest {
         name.setSuffix("ytx");
         name.setSequenceNumber(006L);
         name.setElementType("VNF");
-        name.setGeneratedNameId(1000);
         name.setExternalId("EXT-11");
 
         namePersister.persist(name);
