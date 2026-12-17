@@ -20,7 +20,7 @@
 
 package org.onap.ccsdk.apps.ms.neng.core.gen;
 
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.onap.ccsdk.apps.ms.neng.core.policy.PolicySequence;
 
 /**
