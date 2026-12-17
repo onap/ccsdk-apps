@@ -19,23 +19,13 @@
 #================================================================================
 # Docker setup for the micro-service
 #================================================================================
-#FROM onap/ccsdk-ubuntu-image:0.3.0-SNAPSHOT
-FROM @base.image.name@:@base.image.version@
+FROM eclipse-temurin:21-jre-alpine
 USER root
+WORKDIR /app
 
-
-ARG HTTP_PROXY=${HTTP_PROXY}
-# Install additional tools
-RUN apk add --no-cache openssl ca-certificates
-
-# Copy any certs
+# Temurin provides the CA tools. Stage custom certificates before installing Bash.
 COPY *.md *.pem /etc/ssl/certs/
-
-# Install certs
-RUN update-ca-certificates
-
-# Install curl for health check
-RUN apk add --no-cache curl
+RUN update-ca-certificates && apk add --no-cache bash
 
 VOLUME /tmp
 ADD NetworkElementNameGen.jar /app.jar
