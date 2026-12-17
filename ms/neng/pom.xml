@@ -44,8 +44,6 @@
         <swagger.directory>${basedir}/target/classes/META-INF/resources/swagger</swagger.directory>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <ccsdk.project.version>${project.version}</ccsdk.project.version>
-        <base.image.name>onap/ccsdk-alpine-j21-image</base.image.name>
-        <base.image.version>${ccsdk.image.version}</base.image.version>
         <image.name>onap/ccsdk-apps-ms-neng</image.name>
         <timestamp>${maven.build.timestamp}</timestamp>
         <maven.build.timestamp.format>yyyyMMddHHmmss</maven.build.timestamp.format>
@@ -472,7 +470,7 @@
                                                 <include>startService.sh</include>
                                                 <include>Dockerfile</include>
                                             </includes>
-                                            <filtering>true</filtering>
+                                            <filtering>false</filtering>
                                         </resource>
                                     </resources>
                                 </configuration>

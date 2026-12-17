@@ -19,23 +19,13 @@
 #================================================================================
 # Docker setup for the micro-service
 #================================================================================
-#FROM onap/ccsdk-ubuntu-image:0.3.0-SNAPSHOT
-FROM @base.image.name@:@base.image.version@
+FROM eclipse-temurin:21-jre-alpine
 USER root
+WORKDIR /app
 
-
-ARG HTTP_PROXY=${HTTP_PROXY}
-# Install additional tools
-RUN apk add --no-cache openssl ca-certificates
-
-# Copy any certs
+# Temurin provides the CA tools.
 COPY *.md *.pem /etc/ssl/certs/
-
-# Install certs
 RUN update-ca-certificates
-
-# Install curl for health check
-RUN apk add --no-cache curl
 
 VOLUME /tmp
 ADD NetworkElementNameGen.jar /app.jar
@@ -51,5 +41,5 @@ RUN chown ccsdk:ccsdk /app.jar
 RUN chmod go+w /tmp
 RUN chmod 700 /startService.sh
 USER ccsdk
-ENTRYPOINT bash /startService.sh
+ENTRYPOINT ["/startService.sh"]
 EXPOSE 8080
