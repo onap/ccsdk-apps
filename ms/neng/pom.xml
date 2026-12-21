@@ -435,6 +435,9 @@
 
         <profile>
             <id>docker</id>
+            <properties>
+                <docker.push.phase>deploy</docker.push.phase>
+            </properties>
             <build>
                 <plugins>
                     <plugin>
