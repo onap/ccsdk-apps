@@ -58,7 +58,7 @@
         <maven.compiler.target>${java.version}</maven.compiler.target>
         <docker.maven.plugin.version>0.48.1</docker.maven.plugin.version>
         <ccsdk.image.version>2.3-STAGING-latest</ccsdk.image.version>
-        <ccsdk.distribution.version>2.3.0-SNAPSHOT</ccsdk.distribution.version>
+        <ccsdk.distribution.version>2.3.0</ccsdk.distribution.version>
     </properties>
 
     <build>

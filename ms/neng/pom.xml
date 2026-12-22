@@ -41,6 +41,7 @@
     </developers>
 
     <properties>
+        <tomcat.version>10.1.63</tomcat.version>
         <swagger.directory>${basedir}/target/classes/META-INF/resources/swagger</swagger.directory>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <ccsdk.project.version>${project.version}</ccsdk.project.version>
