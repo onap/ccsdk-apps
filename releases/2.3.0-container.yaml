@@ -1,0 +1,11 @@
+---
+distribution_type: 'container'
+container_release_tag: '2.3.0'
+project: 'ccsdk-apps'
+log_dir: 'ccsdk-apps-maven-docker-stage-master/1082/'
+ref: 0e360b16247c150512eafc7d7b282f9393043afb
+containers:
+    - name: 'ccsdk-apps-ms-neng'
+      version: '2.3.0-STAGING-20261222101408'
+    - name: 'ccsdk-sliboot-alpine-image'
+      version: '2.3.0-STAGING-20261222T101408Z'
